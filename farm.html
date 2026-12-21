@@ -1,0 +1,56 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kebun Kecil</title>
+<style>
+body{margin:0;background:#07111f;color:#eaf2ff;font:15px system-ui,sans-serif;text-align:center;padding:12px}
+h1{margin:0;color:#7ddc6f;font-size:24px}canvas{width:100%;max-width:480px;border-radius:12px;touch-action:manipulation;margin-top:8px}
+#msg{min-height:40px;max-width:480px;margin:6px auto}a{color:#38d5ff}
+button{font:inherit;border:0;border-radius:10px;min-width:52px;padding:10px;margin:2px;touch-action:manipulation}#act{background:#ff9d4d;font-weight:700;padding:10px 24px}
+</style></head><body>
+<h1>🌱 Kebun Kecil</h1><div id="hud"></div><canvas id="c" width="480" height="384"></canvas><div id="msg" aria-live="polite"></div>
+<div><button data-m="0,-1" aria-label="Atas">⬆️</button></div>
+<div><button data-m="-1,0" aria-label="Kiri">⬅️</button><button data-m="0,1" aria-label="Bawah">⬇️</button><button data-m="1,0" aria-label="Kanan">➡️</button></div>
+<div><button id="act">Aksi (spasi)</button><button id="reset">Mulai baru</button></div>
+<p><a href="index.html">Kembali ke portofolio</a></p>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d'),$=i=>document.getElementById(i);
+const fresh=()=>({px:4,py:3,day:1,coin:30,en:30,bag:0,won:false,plot:{}});
+let s;try{s=JSON.parse(localStorage.getItem('kebun'))}catch(e){}
+if(!s||!s.plot)s=fresh();
+const soil=(a,b)=>a>=2&&a<=7&&b>=3&&b<=6,at=(a,b)=>s.px===a&&s.py===b;
+function say(t){$('msg').textContent=t}
+function icon(t,a,b,z=30){x.font=z+'px serif';x.textAlign='center';x.textBaseline='middle';x.fillText(t,a*48+24,b*48+26)}
+function draw(){
+ for(let a=0;a<10;a++)for(let b=0;b<8;b++){
+  x.fillStyle=(a+b)%2?'#4f9d45':'#57a84c';x.fillRect(a*48,b*48,48,48);
+  if(soil(a,b)){const p=s.plot[a+','+b];x.fillStyle=p?(p.w?'#5a3a22':'#9a6a3d'):'#7fb05a';x.fillRect(a*48+3,b*48+3,42,42);
+   if(p&&p.g>=0)icon(p.g===0?'🌱':p.g===1?'🌿':'🥕',a,b,p.g===0?20:28)}
+ }
+ icon('🏠',1,1,44);icon('🏪',8,1,44);icon('🌳',0,6,40);icon('🌳',9,5,40);icon('🌼',5,0,22);icon('🧑‍🌾',s.px,s.py,36);
+ $('hud').textContent=`📅 Hari ${s.day}  ⚡ ${s.en}  🪙 ${s.coin}  🥕 ${s.bag}`;
+ try{localStorage.setItem('kebun',JSON.stringify(s))}catch(e){}
+}
+function move(a,b){s.px=Math.max(0,Math.min(9,s.px+a));s.py=Math.max(0,Math.min(7,s.py+b));
+ if(at(1,1))say('Rumah: tekan Aksi untuk tidur dan lanjut ke hari berikutnya.');
+ else if(at(8,1))say('Toko: tekan Aksi untuk menjual wortel.');else say('');draw()}
+function act(){
+ const k=s.px+','+s.py,p=s.plot[k];
+ if(at(1,1)){for(const q of Object.values(s.plot)){if(q.w&&q.g>=0&&q.g<2)q.g++;q.w=false}s.day++;s.en=30;say('Selamat pagi! Tanaman yang disiram sudah tumbuh.')}
+ else if(at(8,1)){if(!s.bag)say('Belum ada wortel untuk dijual.');else{s.coin+=s.bag*15;say(`Terjual ${s.bag} wortel.`);s.bag=0;
+   if(s.coin>=200&&!s.won){s.won=true;say('🏆 Hebat! Kamu mencapai 200 koin.')}}}
+ else if(!soil(s.px,s.py))say('Pergi ke petak kebun, rumah, atau toko.');
+ else if(p&&p.g===2){s.bag++;p.g=-1;p.w=false;say('Panen wortel! 🥕')}
+ else if(!s.en)say('Energi habis. Pulang dan tidur di rumah.');
+ else if(!p){s.plot[k]={g:-1,w:false};s.en--;say('Tanah dicangkul.')}
+ else if(p.g<0){const empty=!s.bag&&!Object.values(s.plot).some(q=>q.g>=0);
+   if(s.coin<5&&!empty)say('Koin kurang. Jual wortel dulu.');else{s.coin=Math.max(0,s.coin-5);p.g=0;s.en--;say('Benih ditanam. Sekarang siram.')}}
+ else if(!p.w){p.w=true;s.en--;say('Sudah disiram. Tidur supaya tumbuh.')}
+ else say('Sudah disiram hari ini.');
+ draw()}
+const K={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0],w:[0,-1],s:[0,1],a:[-1,0],d:[1,0]};
+addEventListener('keydown',e=>{if(K[e.key]){e.preventDefault();move(...K[e.key])}else if(e.code==='Space'){e.preventDefault();if(!e.repeat)act()}});
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>move(...b.dataset.m.split(',').map(Number)));
+$('act').onclick=e=>{act();e.target.blur()};
+$('reset').onclick=e=>{if(confirm('Hapus kebun dan mulai dari awal?')){s=fresh();draw();say('Kebun baru!')}e.target.blur()};
+c.onclick=e=>{const r=c.getBoundingClientRect(),a=Math.floor((e.clientX-r.left)/r.width*10),b=Math.floor((e.clientY-r.top)/r.height*8);
+ if(at(a,b))act();else{s.px=a;s.py=b;move(0,0)}};
+draw();say('Cangkul, tanam, siram, tidur, panen, lalu jual. Ketuk petak untuk pindah.');
+</script></body></html>
