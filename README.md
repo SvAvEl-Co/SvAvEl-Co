@@ -4,11 +4,11 @@
 
 <img src="foto.jpg" alt="Foto Ferdinand Rendy" width="180" align="right">
 
-Aku mahasiswa Sistem Informasi di Universitas PGRI Madiun. Aku tertarik pada **Artificial Intelligence**, **Cyber Security**, dan memecahkan masalah.
+Hi, I'm Ferdinand Rendy, an Information Systems student at Universitas PGRI Madiun. I have a strong interest in Artificial Intelligence, Cyber Security, and problem solving.
 
-Salah satu proyekku adalah presentasi yang slide-nya bisa digeser dengan gerakan tangan.
+I enjoy turning ideas into things people can try. One of my projects is a presentation that changes slides with hand gestures, so the speaker doesn't need a moderator.
 
-🏆 **Juara 2 Abstract Competition, GSRS 2026** (bersama Fadila Amalia)
+Currently, I'm building my skills in AI, cyber security, and programming, one project at a time.
 
 <br clear="right">
 
