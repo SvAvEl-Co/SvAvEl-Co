@@ -1,32 +1,30 @@
-# Halo, aku Ferdinand Rendy ✨
+<div align="center">
 
-## 📌 About
+<img src="foto.jpg" alt="Foto Ferdinand Rendy" width="220">
 
-<img src="foto.jpg" alt="Foto Ferdinand Rendy" width="180" align="right">
+# Halo, aku Ferdinand Rendy 👋
 
-Aku mahasiswa Sistem Informasi di Universitas PGRI Madiun. Aku tertarik pada **Artificial Intelligence**, **Cyber Security**, dan memecahkan masalah.
+**Mahasiswa Sistem Informasi · Universitas PGRI Madiun**
 
-Salah satu proyekku adalah presentasi yang slide-nya bisa digeser dengan gerakan tangan.
+AI · Cyber Security · Problem Solving
 
 🏆 **Juara 2 Abstract Competition, GSRS 2026** (bersama Fadila Amalia)
 
-<br clear="right">
+### [✨ Buka portofolio lengkap](https://svavel-co.github.io/SvAvEl-Co/)
 
-## 🚀 Proyek
+<a href="https://svavel-co.github.io/SvAvEl-Co/game.html"><img src="game.svg" alt="Animasi game Bug Jumper" width="100%"></a>
 
-<table>
-<tr><th width="50%">Presentasi Gerakan Tangan</th><th width="50%">Ular Tangga Cyber</th></tr>
-<tr><td><a href="https://svavel-co.github.io/SvAvEl-Co/#proyek"><img src="gesture.svg" alt="Presentasi Gerakan Tangan" width="100%"></a></td><td><a href="https://svavel-co.github.io/SvAvEl-Co/board.html"><img src="board.png" alt="Ular Tangga Cyber" width="100%"></a></td></tr>
-<tr><td valign="top">Slide PowerPoint digeser cukup dengan gerakan tangan yang dibaca sensor, sehingga presentasi tidak perlu bantuan moderator.</td><td valign="top">Board game ringan tentang keamanan digital. Kebiasaan aman membuatmu naik, sedangkan phishing dan malware membuatmu turun.</td></tr>
-<tr><td align="center"><a href="https://svavel-co.github.io/SvAvEl-Co/#proyek">Read More</a></td><td align="center"><a href="https://svavel-co.github.io/SvAvEl-Co/board.html">Read More</a></td></tr>
-</table>
+**[🎮 Mainkan Bug Jumper](https://svavel-co.github.io/SvAvEl-Co/game.html)**
 
-<table>
-<tr><th width="50%">Bug Jumper</th><th width="50%">Website Portofolio</th></tr>
-<tr><td><a href="https://svavel-co.github.io/SvAvEl-Co/game.html"><img src="game.svg" alt="Bug Jumper" width="100%"></a></td><td><a href="https://svavel-co.github.io/SvAvEl-Co/"><img src="web.png" alt="Website Portofolio" width="100%"></a></td></tr>
-<tr><td valign="top">Game lompat sederhana. Hindari bug yang berlari ke arahmu dan kejar skor tertinggi.</td><td valign="top">Halaman berisi profil, prestasi, sertifikat, dan game yang bisa langsung dimainkan.</td></tr>
-<tr><td align="center"><a href="https://svavel-co.github.io/SvAvEl-Co/game.html">Read More</a></td><td align="center"><a href="https://svavel-co.github.io/SvAvEl-Co/">Read More</a></td></tr>
-</table>
+</div>
+
+## 🎲 Board Game
+
+**[🛡️ Mainkan Ular Tangga Cyber](https://svavel-co.github.io/SvAvEl-Co/board.html)**: belajar keamanan digital sambil main.
+
+## ✋ Proyek
+
+**Presentasi dengan Gerakan Tangan**: slide digeser cukup dengan gerakan tangan lewat sensor, tanpa moderator.
 
 ## 📜 Sertifikat
 
