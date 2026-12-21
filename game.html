@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bug Jumper</title>
+<style>body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#0d1117;color:#e6edf3;font-family:monospace;padding:16px;box-sizing:border-box}canvas{width:100%;max-width:800px;border:2px solid #30363d;border-radius:14px;touch-action:none}a{color:#58a6ff}h1{margin:0;color:#58a6ff}</style></head>
+<body><h1>BUG JUMPER</h1><canvas id="c" width="800" height="240"></canvas>
+<div>Spasi, panah atas, atau ketuk layar untuk lompat</div><a href="index.html" target="_top">Kembali ke portofolio</a>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d');
+let best=0;try{best=+localStorage.getItem('bj')||0}catch(e){}
+let y,v,bugs,score,speed,gap,state='start',last=0;
+function reset(){y=0;v=0;bugs=[];score=0;speed=330;gap=0}
+reset();
+function jump(){if(state!=='play'){reset();state='play'}if(y===0)v=620}
+addEventListener('keydown',e=>{if(e.code==='Space'||e.code==='ArrowUp'){e.preventDefault();if(!e.repeat)jump()}});
+c.addEventListener('pointerdown',e=>{e.preventDefault();jump()});
+function box(a,b,w,h,f){x.fillStyle=f;x.fillRect(a,b,w,h)}
+function text(t,b,s,f){x.fillStyle=f;x.font='bold '+s+'px monospace';x.textAlign='center';x.fillText(t,400,b)}
+function frame(t){
+ const d=Math.min((t-last)/1000,.033);last=t;
+ if(state==='play'){
+  v-=1800*d;y=Math.max(0,y+v*d);if(y===0)v=0;
+  speed+=8*d;score+=10*d;gap-=speed*d;
+  if(gap<=0){bugs.push(800);gap=300+Math.random()*300}
+  bugs=bugs.map(b=>b-speed*d).filter(b=>b>-40);
+  if(bugs.some(b=>b<132&&b+30>100&&y<24)){state='over';best=Math.max(best,Math.floor(score));try{localStorage.setItem('bj',best)}catch(e){}}
+ }
+ box(0,0,800,240,'#0d1117');box(0,200,800,3,'#30363d');
+ const p=200-y;
+ box(100,p-45,34,32,'#3fb950');box(107,p-37,7,7,'#0d1117');box(121,p-37,7,7,'#0d1117');box(105,p-13,8,13,'#3fb950');box(121,p-13,8,13,'#3fb950');box(115,p-55,4,10,'#3fb950');box(113,p-60,8,8,'#f2cc60');
+ for(const b of bugs){box(b,180,30,18,'#f85149');box(b-6,175,10,12,'#f85149');box(b+3,198,3,3,'#f85149');box(b+23,198,3,3,'#f85149')}
+ x.fillStyle='#8b949e';x.font='16px monospace';x.textAlign='right';x.fillText('Skor '+Math.floor(score)+'  Rekor '+best,785,28);
+ if(state==='start')text('Ketuk atau tekan spasi untuk mulai',100,22,'#e6edf3');
+ if(state==='over'){text('Kena bug!',90,32,'#f85149');text('Ketuk untuk coba lagi',120,18,'#e6edf3')}
+ requestAnimationFrame(frame)
+}
+requestAnimationFrame(frame);
+</script></body></html>

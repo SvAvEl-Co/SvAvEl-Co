@@ -1,0 +1,37 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ferdinand Rendy | Portofolio</title>
+<style>
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{background:#07111f;color:#eaf2ff;font:16px/1.6 system-ui,sans-serif}
+main{max-width:1040px;margin:auto;padding:0 20px}
+nav{display:flex;gap:18px;flex-wrap:wrap;padding:18px 0;font-size:14px}a{color:#38d5ff;text-decoration:none}
+#home{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:center;padding:40px 0 70px}
+h1{font-size:clamp(40px,7vw,76px);line-height:1.05;margin:12px 0}
+h1 span{background:linear-gradient(90deg,#38d5ff,#ff9d4d);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:28px;margin:0 0 20px}section{padding:40px 0}
+.photo{width:100%;max-width:340px;justify-self:center;border-radius:28px;box-shadow:-14px 14px 0 #ff9d4d,0 0 70px #38d5ff66;animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px)}}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.chips i{font-style:normal;border:1px solid #38d5ff55;border-radius:99px;padding:5px 15px}
+.box{background:#0e1d33;border:1px solid #203553;border-radius:20px;padding:26px}
+.win{border-color:#f5c451;display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center}.win img,.card img{width:100%;border-radius:10px;display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+.card{background:#0e1d33;border:1px solid #203553;border-radius:16px;padding:12px;color:#eaf2ff;transition:.25s}.card:hover{transform:translateY(-6px);border-color:#38d5ff}
+.card img{height:180px;object-fit:contain;background:#fff;margin-bottom:10px}.card b{display:block;line-height:1.35}.card span{font-size:13px;color:#9db1cc}
+.demo{position:relative;height:150px;overflow:hidden;border-radius:14px;background:#07111f;margin-top:18px}
+.slide{position:absolute;inset:18px 25%;border-radius:10px;background:linear-gradient(135deg,#38d5ff,#2563eb);animation:swipe 3s infinite}
+.hand{position:absolute;bottom:8px;left:65%;font-size:52px;animation:hand 3s infinite}
+@keyframes swipe{0%,35%{transform:none}55%{transform:translateX(-220%)}56%{transform:translateX(220%)}80%,100%{transform:none}}
+@keyframes hand{0%,25%{transform:none}60%,100%{transform:translateX(-160px)}}
+iframe{width:100%;height:480px;border:1px solid #203553;border-radius:20px}footer{text-align:center;padding:40px 0;color:#9db1cc}
+@media(max-width:700px){#home,.win{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body><main>
+<nav><a href="#prestasi">Prestasi</a><a href="#proyek">Proyek</a><a href="#sertifikat">Sertifikat</a><a href="#game">Main Game</a></nav>
+<header id="home"><div><p>👋 Halo, aku</p><h1>Ferdinand <span>Rendy</span></h1>
+<p>Mahasiswa Sistem Informasi, Universitas PGRI Madiun (semester 3 menuju 4). Aku tertarik pada AI, Cyber Security, dan memecahkan masalah.</p>
+<div class="chips"><i>Artificial Intelligence</i><i>Cyber Security</i><i>Problem Solving</i><i>Python (dasar)</i></div></div>
+<img class="photo" src="foto.jpg" alt="Foto Ferdinand Rendy"></header>
+<section id="prestasi"><h2>🏆 Prestasi Unggulan</h2><div class="box win"><div><h3>Juara 2, Abstract Competition</h3><p>First Runner Up, Science and Technology Group 1, di The 2nd Global Students' Research Summit 2026. Diraih bersama Fadila Amalia.</p></div><a href="cert-gsrs.jpg" target="_blank"><img src="cert-gsrs.jpg" alt="Sertifikat GSRS 2026"></a></div></section>
+<section id="proyek"><h2>✋ Proyek</h2><div class="box"><h3>Presentasi dengan Gerakan Tangan</h3><p>Slide PowerPoint bisa digeser cukup dengan gerakan tangan yang dibaca sensor, tanpa bantuan moderator.</p><div class="demo" aria-hidden="true"><div class="slide"></div><div class="hand">✋</div></div></div></section>
+<section id="sertifikat"><h2>📜 Sertifikat</h2><div class="grid"><a class="card" href="cert-gsrs.jpg" target="_blank"><img src="cert-gsrs.jpg" alt="Sertifikat Juara 2 (First Runner Up) Abstract Competition" loading="lazy"><b>Juara 2 (First Runner Up) Abstract Competition</b><span>GSRS 2026 · Des 2026</span></a><a class="card" href="cert-python.jpg" target="_blank"><img src="cert-python.jpg" alt="Sertifikat Memulai Pemrograman dengan Python" loading="lazy"><b>Memulai Pemrograman dengan Python</b><span>Dicoding · Jun 2026</span></a><a class="card" href="cert-fullstack.jpg" target="_blank"><img src="cert-fullstack.jpg" alt="Sertifikat Workshop Full Stack Web & Mobile App" loading="lazy"><b>Workshop Full Stack Web & Mobile App</b><span>Teknik Informatika UNIPMA · Jun 2026</span></a><a class="card" href="cert-forensik.jpg" target="_blank"><img src="cert-forensik.jpg" alt="Sertifikat Webinar Forensik Digital (Peserta)" loading="lazy"><b>Webinar Forensik Digital (Peserta)</b><span>AFDI & BSSN · Mei 2026</span></a><a class="card" href="cert-ct.jpg" target="_blank"><img src="cert-ct.jpg" alt="Sertifikat Computational Thinking" loading="lazy"><b>Computational Thinking</b><span>Komdigi DTS · Jan 2026</span></a><a class="card" href="cert-finance.jpg" target="_blank"><img src="cert-finance.jpg" alt="Sertifikat Introduction to Financial Literacy" loading="lazy"><b>Introduction to Financial Literacy</b><span>Dicoding · Des 2025</span></a><a class="card" href="cert-cyber.jpg" target="_blank"><img src="cert-cyber.jpg" alt="Sertifikat Introduction to Cyber Security" loading="lazy"><b>Introduction to Cyber Security</b><span>Komdigi DTS · Des 2025</span></a><a class="card" href="cert-ai.jpg" target="_blank"><img src="cert-ai.jpg" alt="Sertifikat Belajar Dasar AI" loading="lazy"><b>Belajar Dasar AI</b><span>Dicoding · Okt 2025</span></a><a class="card" href="cert-airlangga.jpg" target="_blank"><img src="cert-airlangga.jpg" alt="Sertifikat Airlangga Competition 11 (Peserta)" loading="lazy"><b>Airlangga Competition 11 (Peserta)</b><span>Tingkat Nasional · Okt 2025</span></a></div></section>
+<section id="game"><h2>🎮 Istirahat dulu: Bug Jumper</h2><iframe src="game.html" title="Game Bug Jumper"></iframe></section>
+<footer><a href="https://github.com/SvAvEl-Co">github.com/SvAvEl-Co</a></footer></main></body></html>
